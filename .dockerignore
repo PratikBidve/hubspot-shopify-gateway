@@ -1,0 +1,22 @@
+# Build context exclusions — keeps the image small AND stops secrets leaking.
+# NOTE: this file must be honoured by Docker; it is NOT read from .gitignore.
+.env
+.env.*
+!.env.example
+!.env.demo
+.git
+.gitignore
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv
+venv
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+.DS_Store
+.idea/
+.vscode/
+tests/

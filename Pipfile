@@ -1,0 +1,22 @@
+[packages]
+fastapi = "*"
+uvicorn = {extras = ["standard"], version = "*"}
+pydantic = "*"
+pydantic-settings = "*"
+celery = {extras = ["redis"], version = "*"}
+redis = "*"
+httpx = "*"
+structlog = "*"
+
+[dev-packages]
+pytest = "*"
+pytest-asyncio = "*"
+respx = "*"
+
+[requires]
+python_version = "3.12"
+
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"

@@ -1,0 +1,44 @@
+# networkpolicy.yaml — lock down Redis and webhook ingress.
+#
+# * Only the API (fastapi) and worker pods may reach Redis (6379).
+# * Only the public load balancer / ingress may reach the API on 8000.
+#   Replace the podSelector (e.g. matchLabels: app: ingress-nginx)
+#   with the actual component that fronts the API.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: tbc-redis-ingress
+spec:
+  podSelector:
+    matchLabels:
+      app: redis
+  policyTypes: ["Ingress"]
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: fastapi
+    - podSelector:
+        matchLabels:
+          app: worker
+    ports:
+    - protocol: TCP
+      port: 6379
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: tbc-api-ingress
+spec:
+  podSelector:
+    matchLabels:
+      app: fastapi
+  policyTypes: ["Ingress"]
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: ingress-nginx
+    ports:
+    - protocol: TCP
+      port: 8000

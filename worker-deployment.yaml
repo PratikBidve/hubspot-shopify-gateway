@@ -1,0 +1,45 @@
+# worker-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+ name: worker
+spec:
+ replicas: 1
+ selector:
+    matchLabels:
+      app: worker
+ template:
+    metadata:
+      labels:
+        app: worker
+    spec:
+      containers:
+      - name: worker
+        image: tbc-integration-worker:latest
+        command: ["celery", "-A", "app.workers.celery_app.celery_app", "worker", "-E", "--concurrency=2"]
+        envFrom:
+        - configMapRef:
+            name: env-config
+        - secretRef:
+            name: tbc-secrets
+        readinessProbe:
+          exec:
+            command: ["celery", "-A", "app.workers.celery_app.celery_app", "inspect", "ping"]
+          initialDelaySeconds: 20
+          periodSeconds: 20
+          timeoutSeconds: 10
+          failureThreshold: 3
+        livenessProbe:
+          exec:
+            command: ["celery", "-A", "app.workers.celery_app.celery_app", "inspect", "ping"]
+          initialDelaySeconds: 40
+          periodSeconds: 30
+          timeoutSeconds: 10
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: 1000m
+            memory: 1024Mi

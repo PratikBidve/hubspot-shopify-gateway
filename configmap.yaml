@@ -1,0 +1,29 @@
+# configmap.yaml — non-secret environment for all workloads.
+#
+# Secrets (tokens, client secrets, webhook URLs, REDIS_URL incl. password)
+# MUST be supplied via the tbc-secrets Kubernetes Secret — see
+# tbc-secrets.example.yaml. The app fails to boot in production with any
+# missing or placeholder value.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: env-config
+data:
+  ENVIRONMENT: production
+  APP_NAME: "TBC Integration Service"
+  APP_VERSION: "3.0.0"
+  DEBUG: "false"
+  # OFF by default: only flip to true behind a trusted proxy/LB that strips
+  # client-supplied X-Forwarded-* headers. Otherwise clients can spoof IPs
+  # and bypass IP-based rate limiting.
+  TRUST_PROXY_HEADERS: "false"
+  ENABLE_DOCS: "false"
+  HUBSPOT_API_BASE: https://api.hubapi.com
+  HUBSPOT_API_VERSION: "2026-09"
+  SHOPIFY_API_VERSION: "2026-10"
+  SHOPIFY_DEFAULT_CURRENCY: EUR
+  AIRTABLE_TABLE_NAME: Inventory
+  AIRTABLE_API_BASE: https://api.airtable.com/v0
+  AI_ENRICHMENT_ENABLED: "true"
+  AI_MODEL: gpt-5-mini
+  ANTHROPIC_MODEL: claude-haiku-4-5

@@ -1,0 +1,72 @@
+services:
+  web:
+    build: .
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2
+    env_file: ${ENV_FILE:-.env}
+    ports:
+      - "8000:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import httpx; httpx.get('http://localhost:8000/readyz', timeout=5.0).raise_for_status()",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped
+
+  worker:
+    build: .
+    command: celery -A app.workers.celery_app.celery_app worker --loglevel=info --concurrency=2
+    env_file: ${ENV_FILE:-.env}
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["sh", "-c", "exec redis-server --appendonly yes ${REDIS_PASSWORD:+--requirepass \"$REDIS_PASSWORD\"}"]
+    # Redis is not published to the host: only the API + worker reach it.
+    # Inspect locally with: docker compose exec redis redis-cli <auth-flags> ping
+    env_file: ${ENV_FILE:-.env}
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "redis-cli ${REDIS_PASSWORD:+ -a \"$REDIS_PASSWORD\" --no-auth-warning} ping | grep PONG",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+
+  mock-api:
+    build: .
+    command: uvicorn mock_server:app --host 0.0.0.0 --port 9000
+    ports:
+      - "9000:9000"
+    profiles: ["demo"]
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import httpx; httpx.get('http://localhost:9000/health', timeout=5.0).raise_for_status()",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  redis_data:

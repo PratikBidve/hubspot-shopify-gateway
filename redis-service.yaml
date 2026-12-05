@@ -1,0 +1,13 @@
+# redis-service.yaml — headless-free ClusterIP service for Redis.
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis-service
+spec:
+  selector:
+    app: redis
+  ports:
+    - protocol: TCP
+      port: 6379
+      targetPort: 6379
+  type: ClusterIP
