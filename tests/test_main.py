@@ -1,5 +1,5 @@
-from httpx import ASGITransport, AsyncClient
 import pytest
+from httpx import ASGITransport, AsyncClient
 
 from app.main import app
 
@@ -12,4 +12,4 @@ async def test_read_root():
     assert response.status_code == 200
     body = response.json()
     assert body["status"] == "ok"
-    assert "TBC" in body["service"]
+    assert "HubSpot-Shopify Gateway" in body["service"]

@@ -15,13 +15,13 @@ spec:
     spec:
       containers:
       - name: worker
-        image: tbc-integration-worker:latest
+        image: hubspot-shopify-gateway-worker:latest
         command: ["celery", "-A", "app.workers.celery_app.celery_app", "worker", "-E", "--concurrency=2"]
         envFrom:
         - configMapRef:
             name: env-config
         - secretRef:
-            name: tbc-secrets
+            name: gateway-secrets
         readinessProbe:
           exec:
             command: ["celery", "-A", "app.workers.celery_app.celery_app", "inspect", "ping"]

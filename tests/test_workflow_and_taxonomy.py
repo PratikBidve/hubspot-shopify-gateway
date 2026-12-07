@@ -4,8 +4,6 @@ from __future__ import annotations
 
 from unittest.mock import MagicMock, patch
 
-import pytest
-
 from app.core import workflow
 from app.core.exceptions import (
     AirtableAPIError,
@@ -17,7 +15,6 @@ from app.core.exceptions import (
     TerminalError,
 )
 from app.workers.tasks import retry_countdown
-
 
 # ---------------------------------------------------------------------------
 # Retry taxonomy — class hierarchy is the contract
@@ -125,7 +122,6 @@ def _eager_task():
 
 
 def test_worker_terminal_error_is_not_retried():
-    from celery.exceptions import MaxRetriesExceededError
 
     task = _eager_task()
     with (

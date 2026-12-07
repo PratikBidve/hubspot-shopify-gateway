@@ -12,7 +12,7 @@ from starlette.responses import Response
 from app.core.logging import get_logger, trace_id_var
 from app.core.net import get_client_ip
 
-logger = get_logger("tbc.access")
+logger = get_logger("gateway.access")
 
 
 class LoggingMiddleware(BaseHTTPMiddleware):

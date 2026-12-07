@@ -24,7 +24,7 @@ async def _check_redis() -> dict[str, Any]:
         r = get_redis_client()
         ok = await asyncio.to_thread(r.ping)
         return {"status": "ok" if ok else "degraded"}
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         return {"status": "error", "detail": str(exc)}
 
 
@@ -41,7 +41,7 @@ async def _check_celery() -> dict[str, Any]:
         if ping:
             return {"status": "ok", "workers": list(ping.keys())}
         return {"status": "degraded", "detail": "no workers responded"}
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         return {"status": "error", "detail": str(exc)}
 
 
@@ -71,7 +71,7 @@ async def _check_external(
             if response.status_code < 500:
                 return {"status": "degraded", "http_status": response.status_code}
             return {"status": "degraded", "http_status": response.status_code}
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         return {"status": "error", "detail": str(exc)}
 
 
@@ -105,7 +105,7 @@ async def health() -> JSONResponse:
 
     try:
         shopify_token = await get_shopify_access_token()
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         shopify_token = ""
         logger.warning("health_shopify_token_failed", error=str(exc))
 

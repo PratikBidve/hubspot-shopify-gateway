@@ -259,5 +259,5 @@ def initialize(deal_id: str) -> None:
                 r.hset(key, mapping={"status": WorkflowStatus.RECEIVED.value, "received_at": now, "updated_at": now})
                 r.expire(key, _ttl())
                 logger.info("workflow_reset_after_failure", deal_id=deal_id, key=key)
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         logger.warning("workflow_initialize_failed", deal_id=deal_id, error=str(exc))

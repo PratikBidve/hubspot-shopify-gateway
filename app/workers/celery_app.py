@@ -7,7 +7,7 @@ from app.config import get_settings
 settings = get_settings()
 
 celery_app = Celery(
-    "tbc_integration",
+    "hubspot_shopify_gateway",
     broker=settings.redis_url,
     backend=settings.redis_url,
     include=["app.workers.tasks"],
@@ -34,4 +34,4 @@ celery_app.conf.update(
 )
 
 # Ensure tasks module is imported for registration
-import app.workers.tasks  # noqa: E402, F401
+import app.workers.tasks  # noqa: F401

@@ -4,11 +4,9 @@ from __future__ import annotations
 
 import time
 
-import pytest
-
 from app.core.security import (
-    compute_hubspot_v3_signature,
     compute_hubspot_v1_signature,
+    compute_hubspot_v3_signature,
     verify_hubspot_signature,
 )
 

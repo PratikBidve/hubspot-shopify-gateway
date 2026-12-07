@@ -6,7 +6,11 @@ from typing import Any
 
 from app.clients.http import request_json
 from app.config import get_settings
-from app.core.exceptions import AirtableAPIError, CatalogValidationError, RetryableHTTPError
+from app.core.exceptions import (
+    AirtableAPIError,
+    CatalogValidationError,
+    RetryableHTTPError,
+)
 from app.core.logging import get_logger
 
 logger = get_logger(__name__)
@@ -74,7 +78,7 @@ def _first_numeric_field(
     keys: tuple[str, ...],
     *,
     coerce=int,
-    default: float | int | None = None,
+    default: float | None = None,
 ) -> float | int | None:
     """First numeric value found under any of ``keys`` in ``fields``.
 

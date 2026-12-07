@@ -50,7 +50,7 @@ async def get_shopify_access_token(*, force_refresh: bool = False) -> str:
             cached = r.get(cache_key)
             if cached:
                 return str(cached)
-        except Exception as exc:
+        except Exception as exc:  # noqa: BLE001
             logger.warning("shopify_oauth_cache_read_failed", error=str(exc))
 
     token_url = f"{base}/admin/oauth/access_token"
@@ -79,7 +79,7 @@ async def get_shopify_access_token(*, force_refresh: bool = False) -> str:
     try:
         r = get_redis_client()
         r.setex(cache_key, ttl, access_token)
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         logger.warning("shopify_oauth_cache_write_failed", error=str(exc))
 
     logger.info("shopify_oauth_token_refreshed", store_host=store_host, ttl=ttl)
@@ -275,7 +275,7 @@ async def find_draft_order_by_deal(deal_id: str) -> ShopifyDraftOrderResult | No
         data = await _graphql(query, {"query": f"tag:{tag}"})
     except RetryableHTTPError:
         raise
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         # Non-retryable probe failure must not block creation — the create call
         # itself will surface real outages, while 429/5xx retries above.
         logger.warning("shopify_draft_order_reconcile_failed", deal_id=deal_id, error=str(exc))

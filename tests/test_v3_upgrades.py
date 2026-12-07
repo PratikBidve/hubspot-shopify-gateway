@@ -9,7 +9,7 @@ import pytest
 import respx
 from httpx import ASGITransport, AsyncClient, Response
 
-from app.config import ConfigValidationError, Settings, get_settings
+from app.config import Settings, get_settings
 from app.core import workflow
 from app.core.exceptions import RetryableHTTPError
 from app.core.security import compute_hubspot_v1_signature
@@ -23,7 +23,6 @@ from app.schemas.shopify import (
 from app.services import airtable_service, hubspot_service, shopify_service
 from app.workers.tasks import _process_deal_async, process_hubspot_deal
 
-
 # ---------------------------------------------------------------------------
 # 1. Config: Shopify Client Credentials Grant + 2026 defaults
 # ---------------------------------------------------------------------------
@@ -34,12 +33,12 @@ def _prod_base_kwargs() -> dict:
         "environment": "production",
         "hubspot_access_token": "pat-eu1-real-hubspot-token",
         "hubspot_client_secret": "real-hubspot-client-secret",
-        "shopify_store_url": "tbc-prod.myshopify.com",
+        "shopify_store_url": "acme-prod.myshopify.com",
         "airtable_api_key": "patRealAirtableKey1234",
         "airtable_base_id": "appRealBase1234",
-        "error_webhook_url": "https://hooks.tbc-ops.net/err",
-        "success_webhook_url": "https://hooks.tbc-ops.net/ok",
-        "alert_webhook_url": "https://hooks.tbc-ops.net/alert",
+        "error_webhook_url": "https://hooks.acme-ops.net/err",
+        "success_webhook_url": "https://hooks.acme-ops.net/ok",
+        "alert_webhook_url": "https://hooks.acme-ops.net/alert",
     }
 
 
@@ -395,9 +394,8 @@ async def test_ai_enrichment_reraises_retryable_http_error(monkeypatch):
     with patch(
         "app.services.ai_enrichment._call_openai",
         side_effect=RetryableHTTPError("429", status_code=429, retry_after=15),
-    ):
-        with pytest.raises(RetryableHTTPError) as exc_info:
-            await ai_enrichment.enrich_deal(bundle)
+    ), pytest.raises(RetryableHTTPError) as exc_info:
+        await ai_enrichment.enrich_deal(bundle)
     assert exc_info.value.retry_after == 15
 
 

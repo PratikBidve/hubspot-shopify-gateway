@@ -146,7 +146,7 @@ invalid for the environment:
 
 See `k8s/README.md` for the Kubernetes deployment guide (Secrets,
 StatefulSet Redis + auth, NetworkPolicy, preflight) and
-`tbc-secrets.example.yaml` for the required secret keys.
+`gateway-secrets.example.yaml` for the required secret keys.
 
 ## Running Tests
 
@@ -189,7 +189,7 @@ app/
 │   └── tasks.py                # process_hubspot_deal (retry contract)
 └── clients/http.py             # httpx + retryable/terminal classification
 k8s/                            # deployment guide (secrets, probes, Redis)
-scripts/preflight.sh            # fails if tbc-secrets missing
+scripts/preflight.sh            # fails if gateway-secrets missing
 tests/
 ├── test_pipeline.py            # Full mocked E2E pipeline
 ├── test_config_failfast.py     # production config validation

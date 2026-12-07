@@ -1,4 +1,4 @@
-"""Domain exceptions for the TBC Integration Service.
+"""Domain exceptions for the HubSpot-Shopify Gateway.
 
 Retry taxonomy
 --------------
@@ -20,11 +20,11 @@ from __future__ import annotations
 from typing import Any
 
 
-class TBCIntegrationError(Exception):
+class GatewayError(Exception):
     """Base error for the integration pipeline."""
 
 
-class RetryableHTTPError(TBCIntegrationError):
+class RetryableHTTPError(GatewayError):
     """Transient HTTP failure (timeout, connect, 408, 429, 5xx).
 
     ``status_code`` is ``None`` for transport-level failures (timeouts,
@@ -36,7 +36,7 @@ class RetryableHTTPError(TBCIntegrationError):
         self,
         message: str,
         status_code: int | None = None,
-        retry_after: int | float | None = None,
+        retry_after: float | None = None,
         response: Any = None,
     ):
         super().__init__(message)
@@ -45,7 +45,7 @@ class RetryableHTTPError(TBCIntegrationError):
         self.response = response
 
 
-class TerminalError(TBCIntegrationError):
+class TerminalError(GatewayError):
     """Permanent failure — never retried, always alerted / queued for review."""
 
 

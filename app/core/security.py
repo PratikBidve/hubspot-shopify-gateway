@@ -144,11 +144,12 @@ def verify_hubspot_signature(
         return True
 
     # Also accept uppercase hex
-    if hmac.compare_digest(v1_hash.upper(), signature.upper()) and all(
-        c in "0123456789abcdefABCDEF" for c in signature
+    if (
+        hmac.compare_digest(v1_hash.upper(), signature.upper())
+        and all(c in "0123456789abcdefABCDEF" for c in signature)
+        and len(signature) == 64
     ):
-        if len(signature) == 64:
-            return True
+        return True
 
     # v2: HMAC-SHA256 hex of body using secret as key
     v2_hmac = hmac.new(

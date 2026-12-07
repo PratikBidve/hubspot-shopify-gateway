@@ -1,8 +1,8 @@
 # configmap.yaml — non-secret environment for all workloads.
 #
 # Secrets (tokens, client secrets, webhook URLs, REDIS_URL incl. password)
-# MUST be supplied via the tbc-secrets Kubernetes Secret — see
-# tbc-secrets.example.yaml. The app fails to boot in production with any
+# MUST be supplied via the gateway-secrets Kubernetes Secret — see
+# gateway-secrets.example.yaml. The app fails to boot in production with any
 # missing or placeholder value.
 apiVersion: v1
 kind: ConfigMap
@@ -10,7 +10,7 @@ metadata:
   name: env-config
 data:
   ENVIRONMENT: production
-  APP_NAME: "TBC Integration Service"
+  APP_NAME: "HubSpot-Shopify Gateway"
   APP_VERSION: "3.0.0"
   DEBUG: "false"
   # OFF by default: only flip to true behind a trusted proxy/LB that strips

@@ -72,7 +72,6 @@ def drain(limit: int = 100) -> list[dict[str, Any]]:
 
 if __name__ == "__main__":
     import argparse
-    import asyncio
     import sys
 
     from app.workers.tasks import process_hubspot_deal

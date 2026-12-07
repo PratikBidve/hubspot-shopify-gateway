@@ -52,7 +52,7 @@ def _heuristic_parse(raw: dict[str, Any], bundle: DealBundle) -> EnrichedDealDat
         # Try to salvage SKU from title / description
         if not sku or sku.lower() in {"n/a", "unknown", "null", "none", "-"}:
             text = f"{li.title or ''}"
-            sku_match = re.search(r"\b([A-Z]{2,}[-_]?\d{3,}[A-Z0-9_-]*)\b", text, re.I)
+            sku_match = re.search(r"\b([A-Z]{2,}[-_]?\d{3,}[A-Z0-9_-]*)\b", text, re.IGNORECASE)
             if sku_match:
                 sku = sku_match.group(1)
             else:
@@ -66,12 +66,12 @@ def _heuristic_parse(raw: dict[str, Any], bundle: DealBundle) -> EnrichedDealDat
                     price=li.price,
                 )
             )
-        except Exception:
+        except Exception:  # noqa: BLE001, S112
             continue
 
     # Also scan deal name for SKU patterns
     if not items and bundle.deal_name:
-        sku_match = re.search(r"\b([A-Z]{2,}[-_]?\d{3,}[A-Z0-9_-]*)\b", bundle.deal_name, re.I)
+        sku_match = re.search(r"\b([A-Z]{2,}[-_]?\d{3,}[A-Z0-9_-]*)\b", bundle.deal_name, re.IGNORECASE)
         if sku_match:
             items.append(EnrichedLineItem(sku=sku_match.group(1), quantity=1, title=bundle.deal_name))
 
@@ -87,7 +87,7 @@ def _heuristic_parse(raw: dict[str, Any], bundle: DealBundle) -> EnrichedDealDat
             confidence=0.55,
             notes="heuristic_parser",
         )
-    except Exception:
+    except Exception:  # noqa: BLE001
         return None
 
 

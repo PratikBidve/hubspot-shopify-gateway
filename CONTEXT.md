@@ -1,4 +1,4 @@
-# TBC Integration Context
+# HubSpot-Shopify Gateway Context
 
 Middleware that converts a HubSpot closed deal into an at-most-once Shopify Draft Order, bridging revenue operations with commerce fulfillment.
 

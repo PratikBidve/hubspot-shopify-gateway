@@ -16,14 +16,14 @@ spec:
     spec:
       containers:
       - name: fastapi
-        image: tbc-integration-web:latest
+        image: hubspot-shopify-gateway-web:latest
         ports:
         - containerPort: 8000
         envFrom:
         - configMapRef:
             name: env-config
         - secretRef:
-            name: tbc-secrets
+            name: gateway-secrets
         readinessProbe:
           httpGet:
             path: /readyz

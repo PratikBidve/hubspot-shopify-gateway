@@ -33,8 +33,17 @@ from app.core.exceptions import (
 from app.core.idempotency import clear_idempotency_key
 from app.core.logging import deal_id_var, get_logger, trace_id_var
 from app.core.workflow import WorkflowStatus
-from app.services import ai_enrichment, airtable_service, hubspot_service, shopify_service
-from app.services.alert_service import send_alert_webhook, send_error_webhook, send_success_webhook
+from app.services import (
+    ai_enrichment,
+    airtable_service,
+    hubspot_service,
+    shopify_service,
+)
+from app.services.alert_service import (
+    send_alert_webhook,
+    send_error_webhook,
+    send_success_webhook,
+)
 from app.workers.celery_app import celery_app
 
 logger = get_logger(__name__)

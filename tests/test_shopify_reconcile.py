@@ -28,7 +28,7 @@ def _draft_input() -> ShopifyDraftOrderInput:
 def test_build_draft_order_input_stamps_deal_tag():
     from app.config import get_settings
 
-    settings = get_settings()
+    get_settings()
     payload = shopify_service.build_draft_order_input(
         deal_id="1001",
         customer_id="555",

@@ -11,7 +11,7 @@ from typing import Any
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-app = FastAPI(title="TBC Mock API Server", version="1.0.0")
+app = FastAPI(title="Mock API Server", version="1.0.0")
 
 # ---------------------------------------------------------------------------
 # Realistic demo data
@@ -124,7 +124,7 @@ _draft_order_counter = 2000
 
 @app.get("/health")
 async def health():
-    return {"status": "ok", "service": "TBC Mock API Server"}
+    return {"status": "ok", "service": "Mock API Server"}
 
 
 # ---------------------------------------------------------------------------

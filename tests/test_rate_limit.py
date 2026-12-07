@@ -1,6 +1,6 @@
-import pytest
-from unittest.mock import patch, MagicMock
-from app.core.rate_limit import is_rate_limited, RATE_LIMIT_REQUESTS
+from unittest.mock import MagicMock, patch
+
+from app.core.rate_limit import is_rate_limited
 
 
 @patch("app.core.rate_limit.get_redis_client")

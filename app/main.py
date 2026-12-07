@@ -1,4 +1,4 @@
-"""TBC Integration Service — FastAPI application entrypoint."""
+"""HubSpot-Shopify Gateway — FastAPI application entrypoint."""
 
 from __future__ import annotations
 

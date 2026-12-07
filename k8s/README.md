@@ -1,11 +1,11 @@
 # Deploying to Kubernetes
 
-Operational companion to `tbc-secrets.example.yaml` and the manifests in the
+Operational companion to `gateway-secrets.example.yaml` and the manifests in the
 repository root.
 
 ## Required Secret keys
 
-The `tbc-secrets` Kubernetes Secret **must** exist in the workload namespace
+The `gateway-secrets` Kubernetes Secret **must** exist in the workload namespace
 or the API/worker pods crash-loop (`envFrom secretRef` to a missing Secret
 fails every startup). Values here are placeholders — the app refuses to boot
 in production with missing, blank, or placeholder values.
@@ -34,14 +34,14 @@ Provision the real secret through a pipeline rather than plain text:
 ## Preflight
 
 ```bash
-./scripts/preflight.sh <namespace>   # fails if tbc-secrets / env-config missing
+./scripts/preflight.sh <namespace>   # fails if gateway-secrets / env-config missing
 ```
 
 ## Apply order
 
 ```bash
 kubectl apply -f configmap.yaml
-kubectl apply -f tbc-secrets.yaml     # the REAL secret (never the example)
+kubectl apply -f gateway-secrets.yaml     # the REAL secret (never the example)
 kubectl apply -f redis-service.yaml
 kubectl apply -f redis-statefulset.yaml
 kubectl apply -f networkpolicy.yaml

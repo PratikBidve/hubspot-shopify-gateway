@@ -2,7 +2,7 @@
 #
 # Replacements vs the old Deployment:
 #   * StatefulSet + volumeClaimTemplate => data survives pod restarts.
-#   * Password from the tbc-secrets Secret (never in manifests / ConfigMap).
+#   * Password from the gateway-secrets Secret (never in manifests / ConfigMap).
 #   * AOF persistence enabled so broker/idempotency/rate-limit state survives
 #     crashes, not just restarts.
 #   * NetworkPolicy (networkpolicy.yaml) restricts 6379 to the API + worker.
@@ -38,7 +38,7 @@ spec:
         - name: REDIS_PASSWORD
           valueFrom:
             secretKeyRef:
-              name: tbc-secrets
+              name: gateway-secrets
               key: REDIS_PASSWORD
         ports:
         - containerPort: 6379

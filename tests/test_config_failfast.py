@@ -2,13 +2,10 @@
 
 from __future__ import annotations
 
-import os
-
 import pytest
-
 from pydantic import ValidationError
 
-from app.config import ConfigValidationError, Settings
+from app.config import Settings
 
 
 def _base_env() -> dict[str, str]:

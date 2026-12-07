@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 from unittest.mock import MagicMock, patch
 
-import httpx
 import pytest
 import respx
 from httpx import ASGITransport, AsyncClient, Response
@@ -19,7 +18,7 @@ from app.workers.tasks import _process_deal_async
 
 def patch_workflow(**return_values):
     """Return a context manager mocking the Redis workflow state machine."""
-    from unittest.mock import MagicMock, patch
+    from unittest.mock import patch
 
     from app.core import workflow as workflow_module
 

@@ -3,11 +3,10 @@
 from __future__ import annotations
 
 import json
+from unittest.mock import patch
 
 import pytest
 from httpx import ASGITransport, AsyncClient
-
-from unittest.mock import patch
 
 from app.config import get_settings
 from app.core.security import compute_hubspot_v1_signature
@@ -71,7 +70,7 @@ async def test_webhook_rejects_missing_deal_id():
 
 
 def test_canonical_uri_uses_forwarded_proto_when_trusted():
-    from unittest.mock import AsyncMock, MagicMock
+    from unittest.mock import MagicMock
 
     from app.api.v1.webhooks import _canonical_request_uri
 

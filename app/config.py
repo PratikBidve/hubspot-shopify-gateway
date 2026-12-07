@@ -49,7 +49,7 @@ class Settings(BaseSettings):
     )
 
     # App
-    app_name: str = "TBC Integration Service"
+    app_name: str = "HubSpot-Shopify Gateway"
     app_version: str = "3.0.0"
     debug: bool = False
     environment: str = "development"
@@ -234,7 +234,7 @@ class Settings(BaseSettings):
                 )
 
     @model_validator(mode="after")
-    def _validate(self) -> "Settings":
+    def _validate(self) -> Settings:
         self.validate_config()
         return self
 
